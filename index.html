@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Incredibuild SA – product demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F8;--surface:#fff;--ink:#0D1B2A;--mute:#5B6878;--line:#D5DBE3;--blue:#2354E8;--blueSoft:#E3EAFD;--ok:#0F7F5A;--okSoft:#DDF3EA;--warn:#A5640B;--warnSoft:#FBEBD0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A121C;--surface:#111D2B;--ink:#E8EEF6;--mute:#93A1B3;--line:#24344A;--blue:#7C9CFF;--blueSoft:#18284D;--ok:#4FD1A0;--okSoft:#0F2C25;--warn:#F0B35A;--warnSoft:#33260E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A121C;--surface:#111D2B;--ink:#E8EEF6;--mute:#93A1B3;--line:#24344A;--blue:#7C9CFF;--blueSoft:#18284D;--ok:#4FD1A0;--okSoft:#0F2C25;--warn:#F0B35A;--warnSoft:#33260E;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.12}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,40px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Bricolage Grotesque",sans-serif}
+.logo svg{width:28px;height:28px}
+.pill{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:4px;margin:0 clamp(16px,4vw,40px);padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;max-width:520px;overflow-x:auto}
+.tabs button{flex:1 0 auto;border:0;background:none;color:var(--mute);padding:10px 16px;border-radius:9px;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.tabs .on{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main{padding:28px clamp(16px,4vw,40px) 56px}
+.narrow{max-width:560px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+.muted{color:var(--mute)}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(26px,4vw,34px)}
+.hero{padding:clamp(24px,8vh,80px) 0 0}
+.hero p{font-size:17px;color:var(--mute);margin:18px 0 28px;max-width:48ch}
+.cta{display:grid;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.btn.big{padding:18px 22px;font-size:16px}
+.btn.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.link{border:0;background:none;color:var(--mute);font:500 15px "IBM Plex Sans",sans-serif;cursor:pointer;padding:12px 4px}
+.fine{font-size:13px;color:var(--mute);margin-top:18px}
+.prog{height:4px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 8px}
+.prog div{height:100%;background:var(--blue);transition:width .5s cubic-bezier(.22,.61,.36,1)}
+.step{font-size:13px;color:var(--mute)}
+.q{padding-top:28px}
+.q h2{margin-bottom:8px}
+.q>p.muted{margin:0 0 22px}
+label{display:block;font-weight:500;font-size:13px;margin:16px 0 6px}
+input{width:100%;padding:12px 14px;border:1px solid var(--mute);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.money{display:flex;align-items:center;border:1px solid var(--mute);border-radius:10px;background:var(--surface);padding:0 14px;height:50px}
+.money:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blueSoft)}
+.money>span{color:var(--mute);margin-right:8px}
+.money input{border:0;padding:0;background:transparent;font-weight:600;font-size:18px;height:100%}
+.money input:focus-visible{outline:none}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+ul.w{margin:0 0 4px;padding-left:20px;color:var(--ink)}
+ul.w li{margin:4px 0}
+.run{margin-top:20px;color:var(--mute)}
+.run b{color:var(--ink);font-size:18px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0}
+.row span:first-child{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.tag.ok{background:var(--okSoft);color:var(--ok)}.tag.blue{background:var(--blueSoft);color:var(--blue)}.tag.warn{background:var(--warnSoft);color:var(--warn)}
+.chip{border:0;background:var(--blueSoft);color:var(--blue);border-radius:99px;padding:8px 16px;font:600 13px "IBM Plex Sans",sans-serif;cursor:pointer}
+.chip[disabled]{opacity:.4;cursor:not-allowed}
+.drop{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;border:1px dashed var(--mute);border-radius:12px;background:var(--surface)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 8px}
+.bar div{height:100%;width:0;background:var(--blue);transition:width .5s}
+.tl{margin:22px 0}
+.tl div{display:flex;gap:14px;align-items:center;padding:10px 0}
+.tl i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:var(--mute);flex:none}
+.tl .d i{background:var(--ok);border-color:var(--ok);color:#fff}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.panel h3{font-size:18px;margin-bottom:8px}
+.mail{border-left:3px solid var(--blue);padding:2px 0 2px 16px;margin:18px 0}
+.stg{padding:10px 0;border-top:1px solid var(--line)}
+.stg:first-of-type{border-top:0}
+.stg small{display:block;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:560px){.stats{grid-template-columns:1fr}}
+.stats .panel{padding:16px}.stats small{color:var(--mute)}.stats .num{display:block;font-size:22px}
+.chk{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.chk:first-of-type{border-top:0}
+.chk div{flex:1}.chk small{display:block;color:var(--mute)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}
+.pay{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);border-radius:10px}
+.pay:first-of-type{border-top:0}.pay small{display:block;color:var(--mute)}
+.pay.d strong{color:var(--ok)}
+.pay.flash{animation:payFlash .9s ease-out}
+.seg{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:6px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);padding:10px 12px;border-radius:9px;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+.seg .on{background:var(--ink);color:var(--bg)}
+.set{font-weight:400;font-size:12.5px;color:var(--mute)}
+.wz{padding-bottom:110px}
+.fnav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:5;padding:14px max(clamp(16px,4vw,40px),calc((100% - 560px)/2)) calc(14px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.fnav .btn{min-width:190px}
+.cb{display:flex;gap:12px;align-items:center;padding:16px;margin:0;border:1px solid var(--mute);border-radius:12px;background:var(--surface);font-size:15px;font-weight:500;cursor:pointer}
+.cb input{width:20px;height:20px;padding:0;accent-color:var(--blue)}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.bk{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer;text-align:left}
+.bk i{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font:700 13px "Bricolage Grotesque",sans-serif;font-style:normal;flex:none}
+.bk.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blueSoft)}
+.sec{display:flex;gap:12px;margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--blueSoft);font-size:13.5px}
+.sec svg{width:20px;height:20px;flex:none;margin-top:2px;color:var(--blue)}
+.sec p{margin:3px 0 0;color:var(--mute)}
+select{width:100%;padding:12px 14px;border:1px solid var(--mute);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.btn,.chip,.bk,.cb,.tabs button,.link{transition:transform .16s ease-out,box-shadow .16s ease-out,background-color .16s,border-color .16s,color .16s,opacity .16s}
+.btn:not([disabled]):hover,.chip:not([disabled]):hover,.bk:hover,.cb:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,27,42,.12)}
+.btn:not([disabled]):active,.chip:not([disabled]):active,.bk:active,.cb:active{transform:scale(.98);box-shadow:none}
+.link:hover{color:var(--ink)}
+.stats .panel{transition:transform .16s ease-out,box-shadow .16s ease-out}
+.stats .panel:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(13,27,42,.10)}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--warn) 65%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes payFlash{0%{background:var(--okSoft)}100%{background:transparent}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+#app.enter>*:not(.fnav){animation:viewIn .22s ease-out backwards}
+.q.wz.slide-l{animation:slideL .22s cubic-bezier(.22,.61,.36,1) backwards}
+.q.wz.slide-r{animation:slideR .22s cubic-bezier(.22,.61,.36,1) backwards}
+.enter .stats .panel,.enter .two .panel{animation:rise .32s ease-out backwards}
+.enter .stats .panel:nth-child(2){animation-delay:60ms}
+.enter .stats .panel:nth-child(3){animation-delay:120ms}
+.enter .two .panel:nth-child(1){animation-delay:180ms}
+.enter .two .panel:nth-child(2){animation-delay:240ms}
+.spin{width:20px;height:20px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;display:inline-block;flex:none}
+.spin.sm{width:16px;height:16px;border-width:2px;border-color:rgba(255,255,255,.4);border-top-color:#fff;vertical-align:-3px;margin-right:8px}
+.vrf{display:flex;align-items:center;gap:12px;padding:6px 0 14px;font-weight:600}
+.tick{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+.tick svg,.sec .tick svg{width:16px;height:16px;margin:0;color:#fff}
+.bdg{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin-left:8px;vertical-align:1px;animation:pulse 2s infinite}
+.pop{animation:pop .42s cubic-bezier(.34,1.56,.64,1) both}
+.mbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.mbar div{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--ok));transition:width .7s cubic-bezier(.22,.61,.36,1)}
+.run b,.tot .num{display:inline-block;min-width:9ch;text-align:right}
+.num{font-variant-numeric:tabular-nums}
+.scx{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{font-weight:500;color:var(--mute);text-align:right;padding:8px 6px;font-size:12.5px;min-width:72px}
+.tb th:first-child,.tb td:first-child{text-align:left;min-width:90px}
+.tb td{padding:9px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.tb tfoot td{font-weight:600;border-top:2px solid var(--ink)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+#toast.on{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="var(--blue)"/><path d="M7 22h18M9 22v-6a7 7 0 0 1 14 0v6M16 9v13" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Incredibuild SA</div>
+  <span class="pill">Interactive demo · simulated data</span>
+</header>
+<nav class="tabs" id="tabs" aria-label="Choose a view"></nav>
+<main id="app"></main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const R=n=>'R\u00A0'+Math.round(n).toLocaleString('en-ZA');
+const $=id=>document.getElementById(id);
+const num=v=>parseInt(String(v).replace(/\D/g,''),10)||0;
+const ST=[
+{n:'Stage 1: Inception',w:['Client brief and site visit','Zoning, servitude and title check','Initial budget and programme'],p:'Signed mandate and site visit report',docs:['Signed mandate','Site visit report']},
+{n:'Stage 2: Concept and viability',w:['Sketch plans and spatial layout','3D massing and orientation','Concept sign-off by the client'],p:'Concept drawings signed off by the client',docs:['Concept drawings','Client’s concept sign-off']},
+{n:'Stage 3: Design development',w:['Technical specifications and finishes','Coordination with the structural engineer','Design sign-off by the client'],p:'Signed-off design development drawings',docs:['Design development drawings','Client’s design sign-off']},
+{n:'Stage 4.1: Municipal submission',w:['Council submission drawings','SANS 10400-XA energy documents','Lodging with the local authority'],p:'Drawings and signed municipal forms, with the council fee paid',docs:['Stage 4.1 drawings','Signed engineer’s appointment letter','Signed SANS Form 2','Signed council application forms','Architect-signed Form 1','Council fee proof of payment']},
+{n:'Stage 4.2: Tender and construction documents',w:['Working drawings and details','Builder tender and comparison','Building contract signing'],p:'Approved plans and signed builder contract',docs:['Approved plans','Signed builder contract']}];
+const D={name:'Thandi Nkosi',email:'thandi@example.co.za',phone:'082 555 0142',practice:'Dlamini Studio',arch:'Sipho Dlamini',sacap:'PrArch 12345',aemail:'studio@example.co.za',erf:'Erf 1234, Mbombela Extension 5',budget:3000000,fee:[6900,51750,69000,34500,69000],quote:false,bank:false,sent:false,sacapOk:false,archOk:false,ok:false,rel:[0,0,0,0,0],bond:false,rv:{},found:false,area:'',fb:'',mode:'know',m2:250,fin:2,vat:true,vatNo:'4123456789',country:'ZA',bankSel:0,seal:'https://credentials.prod.privyseal.io/4fdfb018-4ab4-4698-bc88-4a8f05cf3b08',up:[0,0,0,0,0],ap:[0,0,0,0,0],cf:[0,0,0,0,0]};
+D.chgStat='';D.edit=false;D.ef=[];D.prop=null;D.fee0=[];
+D.rate=10.75;D.capp=false;D.mail=null;D.pdf=null;D.ref='INC-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-001';
+D.du=ST.map(x=>x.docs.map(()=>0));D.by=ST.map(x=>x.docs.map(()=>''));
+let tab='client',view='land',step=0,busy=0,dir=0;
+const PW={},PN={};let pop=null,lastKey='';
+const CK='<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pbar=(id,p)=>`<div class="mbar"><div data-id="${id}" data-w="${p}" style="width:${PW[id]||0}%"></div></div>`;
+const total=()=>D.fee.reduce((a,b)=>a+b,0);
+const tg=()=>total()*(D.vat?1.15:1),fx=i=>D.fee[i]*(D.vat?1.15:1);
+const STEPS=[
+{h:'Let’s start with you',s:'So we know who the application is for.',f:[['name','Full name'],['email','Email address'],['phone','Mobile number']]},
+{h:'Who is your architect?',s:'The practice that gave you the quote. We ask them to confirm it, so we need their registration and email.',f:[['practice','Practice name'],['arch','Architect’s full name'],['sacap','SACAP registration number'],['aemail','Architect’s email address']]},
+{h:'Tell us about the stand',s:'Where you plan to build.',f:[['erf','Erf number and township']]},
+{h:'What will the build cost?',s:'Enter your budget, or let us estimate it from the size of the house.',k:'budget'},
+...ST.map((x,i)=>({h:x.n,s:'Payout '+(i+1)+' of 5. Enter the fee from your quote, excluding VAT.',k:'fee',i})),
+{h:'Is your architect VAT registered?',s:'Fees so far are excluding VAT. VAT is only added if your architect is a registered VAT vendor.',k:'vat'},
+{h:'Attach the quote',s:'Keep the PDF exactly as your architect sent it.',k:'quote'},
+{h:'Check what you can afford',s:'Link your bank in about a minute. We read income and spending, never your login.',k:'bank'},
+{h:'Review and send',s:'Your architect gets a one-click request to confirm these figures.',k:'review'}];
+
+function valid(){const t=STEPS[step];
+ if(t.f)return t.f.every(([k,,m])=>m?D[k]>0:String(D[k]).trim());
+ if(t.k==='vat')return !D.vat||/^4\d{9}$/.test(D.vatNo.replace(/\s/g,''));if(t.k==='budget')return D.budget>0;if(t.k==='fee')return D.fee[t.i]>0;if(t.k==='quote')return D.quote;if(t.k==='bank')return D.bank||(D.country==='ZA'&&D.bankSel!==null&&!busy);return true}
+function chk(){const b=$('nx');if(b)b.disabled=!valid()}
+function setM(k,el){D[k]=num(el.value);chk()}
+function setFee(i,el){D.fee[i]=num(el.value);tween($('tot'),total());chk()}
+function fwd(){ifSTEPS[step].k==='bank'&&!D.bank;return}dir=1;if(step<STEPS.length-1)step++;else{D.sent=true;view='done'}draw()}
+function back(){dir=-1;if(step>0)step--;else view='land';draw()}
+const FIN=[{n:'Economic',r:7400},{n:'Standard',r:9300},{n:'Middle-class',r:11200},{n:'Luxury',r:15600},{n:'Exclusive',r:25000},{n:'Super luxury, from',r:37000}];
+function calcB(){D.budget=Math.round(D.m2*FIN[D.fin].r*1.15)}
+function estHtml(){const ex=D.m2*FIN[D.fin].r;return `<div class="row"><span id="e0">${D.m2.toLocaleString('en-ZA')} m² at ${R(FIN[D.fin].r)}/m²</span><span class="num" id="e1">${R(ex)}</span></div><div class="row"><span>VAT (15%)</span><span class="num" id="e2">${R(ex*.15)}</span></div><div class="row"><span><b>Estimated build budget</b></span><span class="num" id="e3">${R(ex*1.15)}</span></div>`}
+function estUpd(){const ex=D.m2*FIN[D.fin].r;$('e0').textContent=D.m2.toLocaleString('en-ZA')+' m² at '+R(FIN[D.fin].r)+'/m²';tween($('e1'),ex);tween($('e2'),ex*.15);tween($('e3'),ex*1.15)}
+function setM2(el){D.m2=num(el.value);calcB();estUpd();chk()}
+function setFin(el){D.fin=+el.value;calcB();estUpd();chk()}
+function setMode(m){D.mode=m;if(m==='est')calcB();draw()}
+function budgetUI(){return `<div class="seg"><button class="${D.mode==='know'?'on':''}" onclick="setMode('know')">I know my budget</button><button class="${D.mode==='est'?'on':''}" onclick="setMode('est')">Estimate it for me</button></div>`+(D.mode==='know'
+ ?`<label>Estimated build budget</label><div class="money"><span>R</span><input inputmode="numeric" value="${D.budget.toLocaleString('en-ZA')}" oninput="setM('budget',this)" onfocus="this.select()" aria-label="Build budget"></div>`
+ :`<label>Total floor area (m²)</label><input inputmode="numeric" value="${D.m2}" oninput="setM2(this)" onfocus="this.select()" aria-label="Total floor area in square metres"><label>Type of finish</label><select onchange="setFin(this)" aria-label="Type of finish">${FIN.map((f,i)=>`<option value="${i}" ${i===D.fin?'selected':''}>${f.n}, ${R(f.r)}/m²</option>`).join('')}</select><div class="panel" id="est" style="margin-top:20px">${estHtml()}</div><p class="fine">Rates are AECOM private dwelling house rates per m², excluding VAT, site works and professional fees. Indicative only.</p>`)}
+const BK=[{n:'FNB',s:'FNB',c:'#00A5B5'},{n:'Capitec',s:'C',c:'#0B5FA8'},{n:'Standard Bank',s:'SB',c:'#0033A0'},{n:'Absa',s:'A',c:'#AF144B'},{n:'Nedbank',s:'N',c:'#006341'},{n:'Investec',s:'I',c:'#0A1F44'},{n:'TymeBank',s:'T',c:'#F5B800',t:'#1B1B1B'},{n:'Discovery Bank',s:'D',c:'#4B2E83'}];
+function pickBank(i){D.bankSel=i;draw()}
+function setCountry(el){D.country=el.value;D.bankSel=null;draw()}
+function bankUI(){const sel=D.bankSel,za=D.country==='ZA';
+ return `<label style="margin-top:0">Country</label><select onchange="setCountry(this)" aria-label="Country"><option value="ZA" ${za?'selected':''}>South Africa</option><option value="NA" ${D.country==='NA'?'selected':''}>Namibia</option><option value="BW" ${D.country==='BW'?'selected':''}>Botswana</option></select>`
+ +(za?`<label>Choose your bank</label><div class="bks">${BK.map((b,i)=>`<button class="bk ${sel===i?'on':''}" aria-pressed="${sel===i}" onclick="pickBank(${i})"><i style="background:${b.c};color:${b.t||'#fff'}">${b.s}</i><span>${b.n}</span></button>`).join('')}</div>`:`<p class="muted" style="margin-top:16px">Bank connections in this country are coming soon. Choose South Africa to continue the demo.</p>`)
+ +`<div class="sec"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.8"/></svg><div><b>Secure, read-only connection</b><p>You sign in on your bank’s own secure screen, through truID, our open-banking data partner. Incredibuild never sees or stores your banking password. Access is read-only, so no one can move money, and you can withdraw your consent at any time.</p></div></div>`}
+const vatOk=()=>/^4\d{9}$/.test(D.vatNo.replace(/\s/g,''));
+function vatMsg(){return vatOk()?'Looks good.':'Must be 10 digits starting with 4, for example 4123456789.'}
+function setVat(el){D.vatNo=el.value;$('vh').textContent=vatMsg();chk()}
+function vatUI(){return `<label class="cb"><input type="checkbox" ${D.vat?'checked':''} onchange="D.vat=this.checked;draw()" aria-label="Architect is VAT registered"> Yes, my architect is VAT registered</label>`+(D.vat?`<label>Architect’s VAT number</label><input value="${D.vatNo}" placeholder="e.g. 4123456789" inputmode="numeric" oninput="setVat(this)" aria-label="Architect VAT number"><p class="fine" id="vh" style="margin-top:8px">${vatMsg()}</p><div class="panel" style="margin-top:20px"><div class="row"><span>Fees excl. VAT</span><span class="num">${R(total())}</span></div><div class="row"><span>VAT (15%)</span><span class="num">${R(total()*.15)}</span></div><div class="row"><span><b>Total to be funded</b></span><span class="num">${R(total()*1.15)}</span></div></div>`:`<p class="fine">Leave this unticked if not. No VAT is added and your fees stay as quoted.</p>`)}
+const sealOk=()=>/^https:\/\/[^\s"<>]{6,}$/i.test(D.seal.trim());
+function sealMsg(){return sealOk()?'Link looks valid. We open it and check it live.':'Paste the Privy Seal link from your SACAP registration certificate. It starts with https://'}
+function setSeal(el){D.seal=el.value;$('sh').textContent=sealMsg();$('vb').disabled=!(sealOk()&&!D.sacapOk&&!busy)}
+const TERMS=[10,15,20,25];
+const pmt=(P,r,y)=>{const m=r/1200,n=y*12;return m>0?P*m/(1-Math.pow(1+m,-n)):P/n};
+const inc=i=>fx(i)*.03,incT=()=>ST.reduce((a,x,i)=>a+inc(i),0);
+const pdfName=()=>'Incredibuild_Application_'+D.ref+'.pdf';
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('on'),2600)}
+async function dlPdf(){
+ const blob=D.pdf||buildPdf();
+ try{
+  if(window.claude){
+   const d=await window.claude.use('downloads');
+   if(d){await d.save({filename:pdfName(),data:blob});toast('PDF saved.');return}
+  }
+ }catch(e){if(e&&e.code==='declined')return}
+ try{
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=pdfName();
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('PDF downloaded.');
+ }catch(e){toast('Couldn\u2019t save the PDF.')}
+}
+function pdfBytes(){
+ const INK='0.05 0.11 0.16',MUTE='0.36 0.41 0.47',BLUE='0.14 0.33 0.91',GRN='0.06 0.5 0.35',WH='1 1 1',AMB='0.65 0.39 0.04';
+ const asc=s=>String(s).replace(/[\u00a0\u202f]/g,' ').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014\u2212]/g,'-').replace(/\u00b7/g,'-').replace(/\u00b2/g,'2').replace(/\u2026/g,'...').replace(/[^\x20-\x7e]/g,'');
+ const esc=s=>asc(s).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+ const W=(s,z)=>{let w=0;for(const c of asc(s))w+=/[0-9]/.test(c)?.556:c===' '?.278:c==='R'?.722:/[.,]/.test(c)?.278:c==='-'?.333:c==='+'?.584:c==='%'?.889:/[()]/.test(c)?.333:/[A-Z]/.test(c)?.68:.5;return w*z};
+ const pages=[];let cur,y;
+ const t=(x,yy,s,z=9,b=0,col=INK)=>{cur.push(col+' rg BT /F'+(b?2:1)+' '+z+' Tf '+x.toFixed(1)+' '+yy.toFixed(1)+' Td ('+esc(s)+') Tj ET')};
+ const r=(xr,yy,s,z=9,b=0,col=INK)=>t(xr-W(s,z)*(b?1.05:1),yy,s,z,b,col);
+ const ln=(x1,yy,x2,col='0.83 0.86 0.89')=>{cur.push(col+' RG 0.6 w '+x1+' '+yy.toFixed(1)+' m '+x2+' '+yy.toFixed(1)+' l S')};
+ const np=()=>{cur=[];pages.push(cur);cur.push(BLUE+' rg 0 806 595.28 36 re f');t(40,820,'Incredibuild SA',14,1,WH);y=785};
+ const need=h=>{if(y-h<55)np()};
+ const sec=s=>{need(44);y-=8;t(40,y,s,12,1,BLUE);y-=6;ln(40,y,555);y-=15};
+ const kv=(l,v)=>{need(16);t(40,y,l,9,0,MUTE);t(165,y,v,9);y-=14};
+ const para=(s,z=9,col=INK)=>{let line='';for(const w of asc(s).split(' ')){const tr=line?line+' '+w:w;if(W(tr,z)>515&&line){need(13);t(40,y,line,z,0,col);y-=12;line=w}else line=tr}if(line){need(13);t(40,y,line,z,0,col);y-=12}};
+ const tb=(cols,rows,tot)=>{need(18*(rows.length+3));cols.forEach((c,k)=>k?r(c.x,y,c.h,8,1,MUTE):t(c.x,y,c.h,8,1,MUTE));y-=6;ln(40,y,555);y-=13;
+  rows.forEach(v=>{v.forEach((s,k)=>k?r(cols[k].x,y,s,9):t(cols[0].x,y,s,9));y-=15});
+  if(tot){ln(40,y+11,555,INK);tot.forEach((s,k)=>k?r(cols[k].x,y,s,9,1):t(cols[0].x,y,s,9,1));y-=15}y-=6};
+ const sh=x=>x.n.replace('Tender and construction documents','Tender and documents');
+ np();
+ t(40,y,'Funding application',20,1);y-=18;
+ t(40,y,'Reference '+D.ref+'   |   Submitted '+new Date(D.mail?D.mail.at:Date.now()).toLocaleString('en-ZA')+'   |   Confirmed by architect, awaiting lender approval',8.5,0,MUTE);y-=14;
+ sec('Applicant');kv('Name',D.name);kv('Email',D.email);kv('Mobile',D.phone);
+ kv('Bank',D.bankSel!==null?BK[D.bankSel].n+' (connected via truID, read-only)':'Connected via truID');
+ kv('Affordability','Net disposable income R 68 400 a month, debt-to-income 22% (simulated)');
+ sec('Architect');kv('Practice',D.practice);kv('Architect',D.arch);kv('SACAP number',D.sacap);kv('Email',D.aemail);
+ kv('Privy Seal',D.sacapOk?'Verified, in good standing':'Not yet verified');if(D.seal){need(14);t(165,y,D.seal,7.5,0,BLUE);y-=13}
+ kv('VAT',D.vat?'Registered, VAT number '+D.vatNo:'Not VAT registered');
+ sec('Project');kv('Stand',D.erf);kv('Build budget',R(D.budget));
+ if(D.mode==='est')kv('Budget basis',D.m2.toLocaleString('en-ZA')+' m2 at '+R(FIN[D.fin].r)+'/m2 ('+FIN[D.fin].n+', AECOM rate) plus 15% VAT');
+ sec('Fee schedule');
+ tb([{h:'Stage',x:40},{h:'Fee excl. VAT',x:295},{h:'VAT',x:350},{h:'Total',x:415},{h:'Incredibuild 3%',x:485},{h:'Net to architect',x:555}],
+  ST.map((x,i)=>[sh(x),R(D.fee[i]),D.vat?R(D.fee[i]*.15):'-',R(fx(i)),R(inc(i)),R(fx(i)-inc(i))]),
+  ['Total',R(total()),D.vat?R(total()*.15):'-',R(tg()),R(incT()),R(tg()-incT())]);
+ para('The Incredibuild fee is paid by the architect from each stage payment. It is not added to the client\u2019s loan.',8.5,MUTE);
+ sec('Funding terms: if the build does not proceed');
+ let cum=0;
+ tb([{h:'Stage',x:40},{h:'Medium-term loan for this stage',x:400},{h:'Owed if the client stops here',x:555}],ST.map((x,i)=>{cum+=fx(i);return[sh(x),R(fx(i)),R(cum)]}),['Total medium-term loan',R(tg()),R(tg())]);
+ sec('Funding terms: if the build proceeds and the bond is approved');
+ para('Estimated monthly part of the bond that pays for the funded fees, at '+String(D.rate).replace('.',',')+'% a year (prime lending rate: 10,75%). Illustrative only.',8.5,MUTE);
+ tb([{h:'Stage',x:40},{h:'10 years',x:300},{h:'15 years',x:370},{h:'20 years',x:440},{h:'25 years',x:510}],
+  ST.map((x,i)=>[sh(x),...TERMS.map(m=>R(pmt(fx(i),D.rate,m)))]),['Total a month',...TERMS.map(m=>R(pmt(tg(),D.rate,m)))]);
+ sec('Scope and release conditions');
+ ST.forEach((x,i)=>{need(90);t(40,y,x.n+'   ('+R(fx(i))+')',10,1);y-=13;
+  t(40,y,'Architect scope',8,1,MUTE);y-=11;x.w.forEach(s=>{need(12);t(50,y,'- '+s,9);y-=12});
+  t(40,y,'Documents the architect uploads',8,1,MUTE);y-=11;x.docs.forEach(s=>{need(12);t(50,y,'- '+s,9);y-=12});
+  need(14);t(40,y,'Released when the client approves the documents and the lender releases the payout.',8.5,0,MUTE);y-=18});
+ sec('Automated checks at submission (simulated)');
+ checks().forEach(x=>{need(15);t(40,y,x[0],9,1);t(185,y,String(x[1]).replace(/<[^>]*>/g,'').replace(/\s*\u00b7\s*Open seal link/,''),8.5,0,MUTE);r(555,y,x[2]?'OK':'Pending',9,1,x[2]?GRN:AMB);y-=14});
+ y-=8;para('Generated by the Incredibuild SA product demo. Amounts are illustrative and are not a credit decision.',8,MUTE);
+ const o=[];o[1]='<< /Type /Catalog /Pages 2 0 R >>';
+ o[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+ o[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+ let n=5;const kids=[];
+ pages.forEach((c,i)=>{c.push(MUTE+' rg BT /F1 8 Tf 40 24 Td (Incredibuild SA demo - illustrative figures - Page '+(i+1)+' of '+pages.length+') Tj ET');
+  const st=c.join('\n'),pid=n++,cid=n++;
+  o[pid]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cid+' 0 R >>';
+  o[cid]='<< /Length '+st.length+' >>\nstream\n'+st+'\nendstream';kids.push(pid+' 0 R')});
+ o[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+ let out='%PDF-1.4\n';const off=[];
+ for(let i=1;i<n;i++){off[i]=out.length;out+=i+' 0 obj\n'+o[i]+'\nendobj\n'}
+ const xr=out.length;out+='xref\n0 '+n+'\n0000000000 65535 f \n';
+ for(let i=1;i<n;i++)out+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+ out+='trailer\n<< /Size '+n+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u}
+function buildPdf(){return new Blob([pdfBytes()],{type:'application/pdf'})}
+function mailCard(){if(!D.mail)return '';return `<div class="panel" style="margin-bottom:16px"><div class="row" style="padding:0 0 6px;align-items:center"><h3 style="margin:0">Application emailed to the lender</h3><span class="tag ok">Sent</span></div><div class="row"><span>To</span><span class="num">${D.mail.to}</span></div><div class="row"><span>Attachment</span><span class="num">${pdfName()}</span></div><p class="fine" style="margin:6px 0 10px">Demo: the email is simulated, but the PDF is real.</p><button class="chip" onclick="dlPdf()">Download PDF</button></div>`}
+function inbox(){if(!D.mail)return '';return `<div class="panel" style="margin-top:18px"><div class="row" style="padding:0 0 6px;align-items:center"><h3 style="margin:0">New application received</h3><span class="tag blue">Email</span></div><div class="row"><span>From</span><span class="num">Incredibuild SA</span></div><div class="row"><span>Subject</span><span class="num">${D.practice}: ${D.name} (${D.ref})</span></div><div class="row"><span>Attachment</span><span class="num">${pdfName()}</span></div><button class="chip" style="margin-top:8px" onclick="dlPdf()">Download PDF</button></div>`}
+function approveQuote(){busy='a';draw();setTimeout(()=>{busy=0;D.capp=true;pop='appr';draw()},1000)}
+function setRate(el){const v=parseFloat(String(el.value).replace(',','.'));D.rate=isFinite(v)?Math.min(30,Math.max(0,v)):0;ST.forEach((x,i)=>TERMS.forEach((m,k)=>tween($('mb_'+i+'_'+k),pmt(fx(i),D.rate,m))));TERMS.forEach((m,k)=>tween($('mb_T_'+k),pmt(tg(),D.rate,m)))}
+function loanPanels(){let cum=0;
+ const mt=ST.map((x,i)=>{cum+=fx(i);return `<tr><td>${x.n.split(':')[0]}</td><td>${R(fx(i))}</td><td>${R(cum)}</td></tr>`}).join('');
+ const bd=ST.map((x,i)=>`<tr><td>${x.n.split(':')[0]}</td>${TERMS.map((m,k)=>`<td id="mb_${i}_${k}">${R(pmt(fx(i),D.rate,m))}</td>`).join('')}</tr>`).join('');
+ const bt=TERMS.map((m,k)=>`<td id="mb_T_${k}">${R(pmt(tg(),D.rate,m))}</td>`).join('');
+ return `<div class="panel" style="margin:0 0 20px"><h3>If you don\u2019t continue to construction</h3><p class="muted" style="margin:0 0 8px">The fees we pay on your behalf become a medium-term loan. This is what you would owe, stage by stage.</p><div class="scx"><table class="tb"><thead><tr><th>Stage</th><th>Loan for this stage</th><th>Owed if you stop here</th></tr></thead><tbody>${mt}</tbody><tfoot><tr><td>Total medium-term loan</td><td>${R(tg())}</td><td>${R(tg())}</td></tr></tfoot></table></div><p class="fine">The term and interest rate of the medium-term loan are set by our funding partner and confirmed before you sign.</p></div>`
+ +`<div class="panel" style="margin:0 0 20px"><h3>If your build continues and your bond is approved</h3><p class="muted" style="margin:0 0 8px">The fees roll into your building bond. This is roughly the part of your monthly bond repayment that goes towards them.</p><label style="margin-top:0">Interest rate (% a year)</label><input inputmode="decimal" value="${String(D.rate).replace('.',',')}" oninput="setRate(this)" style="max-width:140px" aria-label="Interest rate"><p class="fine" style="margin:6px 0 10px">Starts at the current prime lending rate of 10,75%. Your bank sets your actual rate.</p><div class="scx"><table class="tb"><thead><tr><th>Stage</th>${TERMS.map(m=>`<th>${m} years</th>`).join('')}</tr></thead><tbody>${bd}</tbody><tfoot><tr><td>Total a month</td>${bt}</tr></tfoot></table></div></div>`}
+function quoteCard(){
+ if(!D.archOk)return '';
+ const tbl=`<div class="scx"><table class="tb"><thead><tr><th>Stage</th><th>Architect fee (excl. VAT)</th><th>VAT</th><th>Total</th><th>Incredibuild fee (3%)</th></tr></thead><tbody>`+ST.map((x,i)=>`<tr><td>${x.n.split(':')[0]}</td><td>${R(D.fee[i])}</td><td>${D.vat?R(D.fee[i]*.15):'-'}</td><td>${R(fx(i))}</td><td>${R(inc(i))}</td></tr>`).join('')+`</tbody><tfoot><tr><td>Total</td><td>${R(total())}</td><td>${D.vat?R(total()*.15):'-'}</td><td>${R(tg())}</td><td>${R(incT())}</td></tr></tfoot></table></div>`;
+ if(!D.capp)return `<div class="panel" style="margin:20px 0"><div class="row" style="padding:0 0 6px;align-items:center"><h3 style="margin:0">Review and approve your quote</h3><span class="tag warn">Needs your approval</span></div><p class="muted" style="margin:0 0 10px">Your architect has confirmed these amounts. The Incredibuild fee is paid by your architect out of each stage payment. It is not added to your loan.</p>${tbl}<button class="btn big" style="width:100%;margin-top:16px" ${busy==='a'?'disabled':''} onclick="approveQuote()">${busy==='a'?'<span class="spin sm"></span>Approving\u2026':'Approve quote'}</button></div>`;
+ return `<div class="sec" style="margin:20px 0 16px"><span class="tick ${pop==='appr'?'pop':''}">${CK}</span><div><b>You approved the quote</b><p>Here is what the funding means for you.</p></div></div><div class="panel" style="margin:0 0 20px"><h3>Your approved quote</h3>${tbl}</div>`+loanPanels()}
+function tw(el,from,to,fmt){const k=el._k=(el._k||0)+1;if(from===to){el.textContent=fmt(to);return}const t0=performance.now();(function f(t){if(el._k!==k)return;const p=Math.min(1,(t-t0)/260),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+function tween(el,to){const from=el._v!==undefined?el._v:num(el.textContent);el._v=to;tw(el,from,to,R)}
+const chgd=()=>D.ef.some((v,i)=>v!==D.fee[i])&&D.ef.every(v=>v>0);
+function startEdit(){D.ef=D.fee.slice();D.chgStat='';D.edit=true;draw()}
+function setEf(i,el){D.ef[i]=num(el.value);const cur=total(),nw=D.ef.reduce((a,b)=>a+b,0);tween($('etot'),nw);$('edif').textContent=(nw>=cur?'+ ':'\u2212 ')+R(Math.abs(nw-cur));$('esend').disabled=!chgd()}
+function sendChange(){D.prop=D.ef.slice();D.fee0=D.fee.slice();D.chgStat='pending';D.edit=false;draw()}
+function acceptChg(){D.fee=D.prop.slice();D.chgStat='accepted';D.prop=null;draw()}
+function declineChg(){D.chgStat='declined';D.prop=null;draw()}
+function editFoot(){const cur=total(),nw=D.ef.reduce((a,b)=>a+b,0);
+ return `<div class="row" style="border-top:1px solid var(--line);margin-top:6px"><span>New subtotal excl. VAT</span><span class="num" id="etot">${R(nw)}</span></div><div class="row"><span>Change</span><span class="num" id="edif">${nw>=cur?'+ ':'\u2212 '}${R(Math.abs(nw-cur))}</span></div><div style="margin-top:12px"><button class="btn" id="esend" ${chgd()?'':'disabled'} onclick="sendChange()">Send changes to client</button><button class="link" onclick="D.edit=false;draw()">Cancel</button></div><p class="fine">Your client must accept the new amounts before you can confirm the quote.</p>`}
+function archEditCtl(){if(D.archOk)return '';if(D.chgStat==='pending')return '<span class="tag warn">Waiting for client</span>';if(D.edit)return '';return '<button class="chip" onclick="startEdit()">Edit amounts</button>'}
+function archChgNote(){if(D.chgStat==='accepted'&&!D.archOk)return '<p class="fine" style="margin:0 0 8px;color:var(--ok)">Your client accepted the new amounts.</p>';if(D.chgStat==='declined')return '<p class="fine" style="margin:0 0 8px;color:var(--warn)">Your client declined the changes. The original amounts stand.</p>';return ''}
+function chgCard(){
+ if(D.chgStat==='pending'){const nw=D.prop.reduce((a,b)=>a+b,0),old=D.fee0.reduce((a,b)=>a+b,0);
+  return `<div class="panel" style="margin:20px 0;border-color:var(--warn)"><div class="row" style="padding:0 0 6px;align-items:center"><h3 style="margin:0">Your architect changed the stage fees</h3><span class="tag warn">Needs your reply</span></div><p class="muted" style="margin:0 0 8px">Please check the new amounts, excluding VAT. Nothing is confirmed until you accept.</p>`+ST.map((x,i)=>`<div class="row" style="padding:6px 0"><span>${x.n.split(':')[0]}</span><span class="num">${D.fee0[i]===D.prop[i]?R(D.prop[i]):`<s class="set">${R(D.fee0[i])}</s> ${R(D.prop[i])}`}</span></div>`).join('')+`<div class="row" style="border-top:1px solid var(--line);margin-top:6px"><span><b>Subtotal excl. VAT</b></span><span class="num">${R(nw)} <span class="set">(${nw>=old?'+':'\u2212'} ${R(Math.abs(nw-old))})</span></span></div><div style="margin-top:12px"><button class="btn" onclick="acceptChg()">Accept changes</button><button class="btn alt" style="margin-left:8px" onclick="declineChg()">Decline</button></div></div>`}
+ if(D.chgStat==='accepted')return `<div class="sec" style="margin:20px 0"><span class="tick">${CK}</span><div><b>You accepted the new amounts</b><p>Your architect can now confirm the updated quote.</p></div></div>`;
+ if(D.chgStat==='declined')return `<div class="sec" style="margin:20px 0"><div><b>You declined the changes</b><p>Your original amounts stay in place. Your architect has been told.</p></div></div>`;
+ return ''}
+function stStat(i){return D.rel[i]?'paid':D.ap[i]?'approved':D.up[i]?'review':'todo'}
+function upDoc(i,j,by){D.du[i][j]=1;D.by[i][j]=by;D.up[i]=D.du[i].every(Boolean)?1:0;draw()}
+function docsUI(){
+ if(!D.ok)return `<div class="panel" style="margin:0 0 20px"><h3>Stage documents</h3><p class="muted" style="margin:0">Once the lender approves, your architect uploads each stage’s documents here for you to check and approve.</p></div>`;
+ return `<div class="panel" style="margin:0 0 20px"><h3>Stage documents</h3><p class="muted" style="margin:0 0 6px">Your architect uploads each stage’s documents. You check them and approve each stage. Payment is only released after your approval.</p>`+ST.map((x,i)=>{const s=stStat(i),open=i===0||D.rel[i-1];
+  const tag=s==='paid'?'<span class="tag ok">Paid</span>':s==='approved'?'<span class="tag ok">Approved</span>':s==='review'?'<span class="tag warn">Your approval needed</span>':open?'<span class="tag blue">Architect uploading</span>':'<span class="tag blue">Locked</span>';
+  const rows=x.docs.map((d,j)=>`<div class="row" style="padding:6px 0 0"><span>${d}</span>${D.du[i][j]?'<span class="tag ok">Uploaded by architect</span>':'<span class="tag blue">Waiting for architect</span>'}</div>`).join('');
+  const act=s==='review'?`<label class="cb" style="margin-top:12px"><input type="checkbox" ${D.cf[i]?'checked':''} onchange="D.cf[${i}]=this.checked?1:0;draw()" aria-label="Documents are correct"> I confirm these are the correct documents for this stage</label><div style="margin-top:10px"><button class="btn" ${D.cf[i]?'':'disabled'} onclick="D.ap[${i}]=1;draw()">Approve documents</button><button class="link" onclick="sendBack(${i})">Send back to architect</button></div>`:'';
+  return `<div class="stg"><div class="row" style="padding:0"><b>${x.n.split(':')[0]}</b>${tag}</div>${rows}${act}</div>`}).join('')+`</div>`}
+function sendBack(i){D.up[i]=0;D.cf[i]=0;D.du[i]=D.du[i].map(()=>0);draw()}
+function archDocs(){let h='';
+ if(D.ok){const i=ST.findIndex((x,k)=>!D.rel[k]);
+  if(i>-1&&!D.ap[i]){const x=ST[i];
+   if(!D.up[i])h+=`<div class="panel" style="margin-bottom:16px"><h3>${x.n.split(':')[0]}: documents</h3><p class="muted" style="margin:0 0 6px">Upload these documents. Your client will check and approve them before payment is released.</p>`+x.docs.map((d,j)=>`<div class="row"><span>${d}</span>${D.du[i][j]?'<span class="tag ok">Uploaded by you</span>':`<button class="chip" onclick="upDoc(${i},${j},'architect')">Upload</button>`}</div>`).join('')+`</div>`;
+   else h+=`<div class="panel" style="margin-bottom:16px"><h3>${x.n.split(':')[0]}: waiting for your client</h3><p class="muted" style="margin:0 0 6px">All documents are uploaded. Payment can be released once your client approves them.</p>`+x.docs.map(d=>`<div class="row"><span>${d}</span><span class="tag ok">Uploaded by you</span></div>`).join('')+`</div>`}}
+ return h}
+function loadSample(){D.sent=true;D.bank=true;D.quote=true;draw()}
+function confirmQuote(){busy='c';draw();setTimeout(()=>{busy=0;D.archOk=true;D.mail={to:'credit@fundingpartner.co.za',at:Date.now()};D.pdf=buildPdf();pop='quote';draw()},1000)}
+function sacapCheck(){busy='s';draw();setTimeout(()=>{busy=0;D.sacapOk=true;draw()},900)}
+function link(){busy='b';draw();setTimeout(()=>{busy=0;D.bank=true;pop='bank';draw()},1000)}
+function approveFacility(){D.ok=true;pop='fac';draw()}
+function release(i){if(!D.ok||!D.ap[i]||(i>0&&!D.rel[i-1]))return;D.rel[i]=1;pop='pay_'+i;draw()}
+
+function client(){
+ if(D.sent&&view==='land')view='done';
+ if(view==='land')return `<div class="narrow hero"><h1>Welcome to Incredibuild SA</h1>
+ <p>Banks lend for your build only once plans are approved, but the architect’s fees are due long before that. Incredibuild pays your SACAP-registered architect stage by stage, then rolls those fees into your building bond. Your savings stay for the build.</p>
+ <div class="cta"><button class="btn big" onclick="dir=1;view='wiz';step=0;draw()">I already have a quote from an architect</button><button class="btn big alt" onclick="view='find';draw()">I need to find an architect</button></div>
+ <p class="fine">Nothing to pay upfront. Only registered architects are funded.</p></div>`;
+ if(view==='find')return `<div class="narrow q"><h2>Let’s find you an architect</h2><p class="muted">Tell us where you’re building and we’ll suggest verified SACAP practices nearby.</p>
+ ${D.found?`<div class="panel"><h3>Matched practices (samples)</h3>${['Dlamini Studio, Mbombela','Veld &amp; Form Architects, White River','Stonebridge Design, Nelspruit'].map(x=>`<div class="row"><span>${x}</span><span class="tag ok">SACAP verified</span></div>`).join('')}</div>`
+ :`<label>Town or suburb</label><input id="ar" value="${D.area}" placeholder="e.g. Mbombela" oninput="D.area=this.value"><label>Estimated build budget</label><div class="money"><span>R</span><input inputmode="numeric" value="3 000 000" aria-label="Budget"></div>
+ <button class="btn" style="margin-top:22px" onclick="D.found=true;draw()">Show me architects</button>`}
+ <div class="nav"><button class="link" onclick="D.found=false;view='land';draw()">Back</button></div></div>`;
+ if(view==='done'){const n=D.rel.filter(Boolean).length,s=[['Sent to your architect',1],['Architect confirms the quote',D.archOk],['You approve the quote',D.capp],['Lender approves the funding',D.ok],['Stages paid ('+n+' of 5)',n===5]];
+ return `<div class="narrow q"><h2>Everything’s submitted, ${D.name.split(' ')[0]}.</h2><p class="muted">${D.ok?'Your funding is approved. Your architect uploads each stage’s documents, and you approve them below before payment is released.':D.capp?'You approved your quote. Our funding partner is reviewing your application.':D.archOk?'Your architect has confirmed your quote. Please review and approve it below.':'Your architect will now verify and review your quote. Once they confirm, you approve the final amounts. You pay nothing upfront.'}</p>${chgCard()}${quoteCard()}
+ ${pbar('cl',n/5*100)}<div class="tl">${s.map((x,i)=>`<div class="${x[1]?'d':''}"><i>${x[1]?'✓':i+1}</i><span>${x[0]}</span></div>`).join('')}</div>
+ ${docsUI()}<button class="link" onclick="location.reload()">Start again</button></div>`}
+ const t=STEPS[step],n=STEPS.length;let b='';
+ if(t.f)b=t.f.map(([k,l,m])=>m?`<label>${l}</label><div class="money"><span>R</span><input inputmode="numeric" value="${D[k].toLocaleString('en-ZA')}" oninput="setM('${k}',this)" onfocus="this.select()" aria-label="${l}"></div>`:`<label>${l}</label><input value="${D[k]}" oninput="D['${k}']=this.value;chk()">`).join('');
+ if(t.k==='fee')b=`<p class="muted" style="margin:0 0 6px">What your architect does at this stage</p><ul class="w">${ST[t.i].w.map(x=>`<li>${x}</li>`).join('')}</ul><label>Fee for this stage (excl. VAT)</label><div class="money"><span>R</span><input inputmode="numeric" value="${D.fee[t.i].toLocaleString('en-ZA')}" oninput="setFee(${t.i},this)" onfocus="this.select()" aria-label="${t.h} fee"></div><p class="run">Total across all stages, excl. VAT <b id="tot">${R(total())}</b></p>`;
+ if(t.k==='vat')b=vatUI();
+ if(t.k==='budget')b=budgetUI();
+ if(t.k==='quote')b=`<div class="drop"><span>${D.quote?'Fee_Proposal_Stages_1-6.pdf':'No file attached yet'}</span><button class="chip" onclick="D.quote=true;draw()">${D.quote?'Attached':'Attach PDF'}</button></div>`;
+ if(t.k==='bank')b=D.bank?`<div class="vrf"><span class="tick ${pop==='bank'?'pop':''}">${CK}</span><span>Bank connected</span></div><div class="panel"><div class="row"><span>Bank</span><span class="num">${D.bankSel!==null?BK[D.bankSel].n:'Connected'}</span></div><div class="row"><span>Net disposable income</span><span class="num">R 68 400 / month</span></div><div class="row"><span>Debt-to-income</span><span class="num">22%</span></div><div class="row"><span>Status</span><span class="tag ok">Approval in principle</span></div></div>`
+  :busy==='b'?`<div class="vrf"><span class="spin"></span><span>Connecting to ${BK[D.bankSel].n}…</span></div>`:bankUI();
+ if(t.k==='review')b=`<div class="panel"><div class="row"><span>Architect</span><span class="num">${D.practice}</span></div><div class="row"><span>SACAP number</span><span class="num">${D.sacap}</span></div><div class="row"><span>Stand</span><span class="num">${D.erf}</span></div><div class="row"><span>Build budget</span><span class="num">${R(D.budget)}</span></div>${ST.map((x,i)=>`<div class="row"><span>${x.n.split(':')[0]}</span><span class="num">${R(D.fee[i])}</span></div>`).join('')}<div class="row"><span>Fees excl. VAT</span><span class="num">${R(total())}</span></div><div class="row"><span>VAT (15%)</span><span class="num">${D.vat?R(total()*.15):'Not registered'}</span></div><div class="row"><span><b>Total to fund</b></span><span class="num">${R(tg())}</span></div></div>`;
+ const slideCls=dir>0?'slide-l':dir<0?'slide-r':'';
+ return `<div class="narrow"><div class="step">Step ${step+1} of ${n}</div><div class="prog"><div data-id="wiz" data-w="${(step+1)/n*100}" style="width:${PW.wiz||0}%"></div></div>
+ <div class="q wz ${slideCls}"><h2>${t.h}</h2><p class="muted">${t.s}</p>${b}</div></div><div class="nav fnav"><button class="link" onclick="back()">Back</button><button class="btn" id="nx" onclick="fwd()">${t.k==='bank'&&!D.bank?(D.bankSel!==null?'Connect with '+BK[D.bankSel].n:'Connect securely'):step===n-1?'Send to my architect':'Continue'}</button></div>`}
+
+function empty(){return `<div class="narrow q"><h2>Nothing here yet</h2><p class="muted">Complete the client flow first, or load a sample application to explore this view.</p><button class="btn" onclick="loadSample()">Load sample application</button></div>`}
+
+function arch(){
+ if(!D.sent)return empty();
+ return `<div class="wide"><h2>Confirm a client’s quote</h2><p class="muted">${D.practice} · ${D.arch}</p>
+ <div class="mail"><small class="muted">From Incredibuild SA</small><p style="margin:6px 0 0"><b>${D.name}</b> has asked to fund your Stage 1–4 fees: <b>${R(tg())}</b>${D.vat?' including VAT':' (no VAT)'}. You keep your own quote template. It costs you nothing to join.</p></div>
+ <div class="two"><div class="panel"><h3>Project</h3><div class="row"><span>Client</span><span class="num">${D.name}</span></div><div class="row"><span>Stand</span><span class="num">${D.erf}</span></div><div class="row"><span>Build budget</span><span class="num">${R(D.budget)}</span></div><div class="row"><span>SACAP number</span><span class="num">${D.sacap}</span></div>
+ <div class="row"><span>Privy Seal</span>${D.sacapOk?'<span class="tag ok">Valid, good standing</span>':busy==='s'?'<span class="tag warn">Checking…</span>':'<span class="tag warn">Not checked</span>'}</div>${D.sacapOk?`<div class="row"><span>Registered as</span><span class="num">${/^PrArch/i.test(D.sacap)?'Professional Architect':'Registered professional'}</span></div><div class="row"><span>Checked</span><span class="num">Just now, in real time</span></div>`:''}
+ <div class="row"><span>Upfront cost to you</span><span class="num" style="color:var(--ok)">R 0</span></div><div class="row"><span>Settlement fee, per payout</span><span class="num">3%</span></div></div>
+ <div class="panel"><div class="row" style="padding:0 0 6px;align-items:center"><h3 style="margin:0">Your stages, excl. VAT</h3>${archEditCtl()}</div>${archChgNote()}${ST.map((x,i)=>`<div class="stg"><div class="row" style="padding:0"><b>${x.n}</b>${D.edit?`<div class="money" style="height:38px;width:150px"><span>R</span><input inputmode="numeric" value="${D.ef[i].toLocaleString('en-ZA')}" oninput="setEf(${i},this)" onfocus="this.select()" aria-label="${x.n} fee"></div>`:`<div style="text-align:right"><div class="num">${R(D.fee[i])}</div><div class="set">3% settlement ${R(fx(i)*.03)}</div></div>`}</div><small>${x.w.join(' · ')}</small></div>`).join('')}${D.edit?editFoot():''}<div ${D.edit?'hidden':''}><div class="row" style="border-top:1px solid var(--line);margin-top:6px"><span>Subtotal excl. VAT</span><span class="num">${R(total())}</span></div><div class="row"><span>VAT (15%)${D.vat?' · '+D.vatNo:''}</span><span class="num">${D.vat?R(total()*.15):'Not registered'}</span></div><div class="row"><span><b>Total${D.vat?' incl. VAT':''}</b></span><span class="num">${R(tg())}</span></div><div class="row"><span>Settlement to Incredibuild (3%)</span><span class="num">− ${R(tg()*.03)}</span></div><div class="row"><span><b>You receive</b></span><span class="num" style="color:var(--ok)">${R(tg()*.97)}</span></div></div><div class="sec"><div><b>Paid as each stage is completed</b><p>No more chasing clients for payment. Your stage fees are paid directly into your company’s bank account as each stage is completed.</p></div></div></div></div>
+ ${D.archOk?`<div class="sec" style="margin-bottom:16px"><span class="tick ${pop==='quote'?'pop':''}">${CK}</span><div><b>Quote confirmed and submitted</b><p>Your quote has gone to the lender for approval. You’ll be paid as each stage is completed.</p></div></div>${mailCard()}${archDocs()}<div class="panel"><h3>Your payouts</h3>${ST.map((x,i)=>`<div class="row"><span>${x.n.split(':')[0]}</span>${D.rel[i]?`<span class="tag ok">Paid ${R(fx(i)*.97)}</span>`:D.ap[i]?'<span class="tag ok">Approved, awaiting release</span>':D.up[i]?'<span class="tag warn">Waiting for client approval</span>':'<span class="tag blue">Documents to upload</span>'}</div>`).join('')}</div>`
+ :`<div class="panel" style="margin-top:4px"><h3>Verify your registration</h3><label style="margin-top:0">Your SACAP Privy Seal link</label><input value="${D.seal}" placeholder="https://" inputmode="url" oninput="setSeal(this)" aria-label="Privy Seal link" ${D.sacapOk?'disabled':''}><p class="fine" id="sh" style="margin-top:8px">${sealMsg()}</p><button class="btn" id="vb" style="margin-top:6px" ${D.sacapOk||busy||!sealOk()?'disabled':''} onclick="sacapCheck()">Verify my Privy Seal</button> </div><div class="panel" style="margin-top:16px"><h3>Confirm and submit</h3><p class="muted" style="margin:0 0 4px">${D.chgStat==='pending'?'Waiting for your client to accept the changed amounts, then you can confirm.':D.edit?'Send or cancel your amount changes first.':D.sacapOk?'Your Privy Seal is verified. Confirm the stage fees above and the 3% settlement terms to submit this quote to the lender.':'Verify your Privy Seal first, then you can confirm and submit.'}</p><button class="btn big" style="width:100%;margin-top:12px" ${D.sacapOk&&busy!=='c'&&D.chgStat!=='pending'&&!D.edit?'':'disabled'} onclick="confirmQuote()">${busy==='c'?'<span class="spin sm"></span>Confirming…':'Confirm architectural quote and submit'}</button></div>`}</div>`}
+
+function checks(){const p=total()/D.budget*100;return [
+ ['Title deed match','Registered owner’s name and ID match the applicant',1],
+ ['Applicant ID','Verified against Home Affairs',1],
+ ['Affordability','Bank data: R 68 400 net per month, 22% debt-to-income',D.bank,'Bank not linked yet'],
+ ['Architect registration','Privy Seal valid in real time: registered and in good standing'+(sealOk()?' · <a href="'+D.seal.trim()+'" target="_blank" rel="noopener noreferrer">Open seal link</a>':''),D.sacapOk&&D.archOk,'Waiting for the architect'],
+ ['Fee benchmark',p.toFixed(1).replace('.',',')+'% of the build budget, within the usual range',p>=4&&p<=15,p.toFixed(1).replace('.',',')+'% of the build budget, outside the usual range'],
+ ['VAT status',D.vat?'VAT number '+D.vatNo+' found on the SARS vendor register':'Not VAT registered, so no VAT is added',1],
+ ['Client approval','Client approved the quote and funding terms',D.capp,'Waiting for the client to approve the quote'],
+ ['Duplicate check','No other file for this stand or quote',1]]}
+
+function lender(){
+ if(!D.sent)return empty();
+ const c=checks().map((x,i)=>({n:x[0],ok:!!x[2]||(D.rv[i]&&x[0]!=='Client approval'),d:x[2]?x[1]:(D.rv[i]?'Reviewed by a person':x[3]||x[1]),i,rev:!x[2]&&!D.rv[i]&&x[0]!=='Client approval'}));
+ const allOk=c.every(x=>x.ok),paid=D.fee.reduce((a,f,i)=>a+(D.rel[i]?fx(i):0),0),all=D.rel.every(Boolean),bond=Math.round(D.budget*1.1),comm=bond*.018;
+ return `<div class="wide"><h2>Application review</h2><p class="muted">${D.name} · ${D.erf}</p>
+ ${inbox()}<div class="stats"><div class="panel"><small>Pre-construction facility</small><span class="num" data-id="s1" data-n="${tg()}">${R(tg())}</span></div><div class="panel"><small>Released so far</small><span class="num" data-id="s2" data-n="${paid}">${R(paid)}</span></div><div class="panel"><small>Incredibuild settlement fees (3%)</small><span class="num" data-id="s3" data-n="${paid*.03}">${R(paid*.03)}</span></div></div>
+ <div class="two"><div class="panel"><h3>Automated checks</h3>${c.map(x=>`<div class="chk"><span class="dot ${x.ok?'ok':'warn'}"></span><div><strong>${x.n}</strong><small>${x.d}</small></div>${x.rev?`<button class="chip" onclick="D.rv[${x.i}]=1;draw()">Mark reviewed</button>`:''}</div>`).join('')}
+ ${D.ok?`<div class="row"><span>Decision</span><span class="tag ok ${pop==='fac'?'pop':''}">Facility approved</span></div>`:`<button class="btn" style="margin-top:14px" ${allOk?'':'disabled'} onclick="approveFacility()">Approve facility</button>${allOk?'':'<p class="fine">Amber items need a reviewer or the other party.</p>'}`}</div>
+ <div class="panel"><h3>Payouts, one per stage</h3><p class="fine" style="margin:0 0 6px">Funds are released only after the client approves each stage’s documents, uploaded by the architect.</p>${pbar('ms',D.rel.filter(Boolean).length/5*100)}<small class="muted">${D.rel.filter(Boolean).length} of 5 stages released</small>${ST.map((x,i)=>{const justPaid=pop==='pay_'+i;return `<div class="pay ${D.rel[i]?'d':''} ${justPaid?'flash':''}"><div><strong>${x.n}</strong> <span class="num">${R(fx(i))}</span><small>Proof: ${x.p} · ${D.ap[i]?'approved by the client':D.up[i]?'uploaded by the architect, awaiting the client':'awaiting the architect’s documents'}</small></div><button class="chip ${justPaid?'pop':''}" ${D.rel[i]||!D.ok||!D.ap[i]||(i>0&&!D.rel[i-1])?'disabled':''} onclick="release(${i})">${D.rel[i]?'Paid':'Release'}</button></div>`}).join('')}
+ ${all?(D.bond?`<div class="row"><span>Bond ${R(bond)} registered</span><span class="tag blue ${pop==='bond'?'pop':''}">Commission ${R(comm)}: 70% / 30%</span></div>`:`<button class="btn" style="margin-top:12px" onclick="D.bond=true;pop='bond';draw()">Register the building bond</button>`):''}</div></div></div>`}
+
+function draw(){
+ const t=[['client','Client UX'],['arch','Architect UX'],['lender','Lender dashboard']];
+ $('tabs').innerHTML=t.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="dir=0;tab='${k}';draw()">${l}${k==='client'&&(D.chgStat==='pending'||(D.archOk&&!D.capp))?'<span class="bdg"></span>':''}</button>`).join('');
+ const app=$('app');app.classList.remove('enter');
+ app.innerHTML={client:client,arch:arch,lender:lender}[tab]();
+ const key=tab+'|'+view+'|'+step;
+ if(key!==lastKey){lastKey=key;if(!(tab==='client'&&view==='wiz'&&dir!==0))app.classList.add('enter')}
+ if(tab==='client'&&view==='wiz')chk();
+ document.querySelectorAll('[data-w]').forEach(e=>{const to=+e.dataset.w;PW[e.dataset.id]=to;requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.width=to+'%'}))});
+ document.querySelectorAll('[data-n]').forEach(e=>{const to=+e.dataset.n,id=e.dataset.id,from=PN[id];PN[id]=to;e._v=from===undefined?to:from;tween(e,to)});
+ pop=null;dir=0;
+}
+draw();
+</script>
+</body>
+</html>
